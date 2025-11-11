@@ -2,9 +2,17 @@ security:
     # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+    # https://symfony.com/doc/current/security.html#lxoading-the-user-the-user-provider
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory: 
+            memory:
+                users:
+                    admin:
+                        password: $2y$13$Ik3dyPghODmn2k4AterVA.Y0hb1OLvdcc75yN3vpYOwHvf4Kx0Ix6
+                        roles: ['ROLE_ADMIN', 'ROLE_USER']
+                    user:
+                        password: $2y$13$q42zrKrHlg6nDt6SAX9yleb8jpAt4PVtsTww4kwkxppfYHc3dPHMO
+                        roles: ['ROLE_USER']
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
@@ -13,6 +21,8 @@ security:
             lazy: true
             provider: users_in_memory
 
+            http_basic: ~
+                # realm: Secured Area
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
@@ -23,7 +33,7 @@ security:
     # Note: Only the *first* access control that matches will be used
     access_control:
         # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/dashboard, roles: ROLE_USER }
 
 when@test:
     security:

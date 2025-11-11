@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+    <h1>Dashboard</h1>
+
+    {% if is_granted('ROLE_ADMIN') %}
+        <p>You are logged in as <strong>Admin</strong>. You have full access.</p>
+    {% elseif is_granted('ROLE_USER') %}
+        <p>You are logged in as <strong>Regular User</strong>. Limited access granted.</p>
+    {% endif %}
+{% endblock %}
